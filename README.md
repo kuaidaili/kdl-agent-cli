@@ -8,7 +8,7 @@
 
 ## npm 安装
 
-需要 Node.js 22.14+ 和用户可写的 npm 全局目录。本版为 `0.1.0`；以下命令使用同版本 GitHub Release 与 npm 包。发行结果见 [npm](https://www.npmjs.com/package/@kuaidaili/kdl-agent/v/0.1.0) 和 [GitHub Release](https://github.com/kuaidaili/kdl-agent-cli/releases/tag/v0.1.0)：
+CLI 安装器需要 Node.js 22.14+；一并安装配套 Skill 建议 Node.js 22.20+。使用用户可写的 npm 全局目录。本版为 `0.1.0`；以下命令使用同版本 GitHub Release 与 npm 包。发行结果见 [npm](https://www.npmjs.com/package/@kuaidaili/kdl-agent/v/0.1.0) 和 [GitHub Release](https://github.com/kuaidaili/kdl-agent-cli/releases/tag/v0.1.0)：
 
 ```bash
 npx @kuaidaili/kdl-agent@0.1.0 install
@@ -85,7 +85,7 @@ python3 scripts/build.py --version 0.1.0-rc.1 --output dist/candidate
 
 输出 macOS arm64/amd64、Linux arm64/amd64、Windows amd64 的归档包及 `SHA256SUMS`，包含 `BUILD.json` 与第三方许可。输出目录必须不存在；版本与 commit 注入可执行文件。可用 `--local` 只构建当前目标进行开发验证。
 
-编译目标不等于已支持的最低系统版本。最低系统目标为 macOS 12、Ubuntu 22.04、Windows 11，逐个平台实测后才能发布支持声明。当前公开源码及候选构建不表示生产业务或正式二进制发行已验收。
+编译目标不等于已支持的最低系统版本。最低系统目标为 macOS 12、Ubuntu 22.04、Windows 11，逐个平台实测后才能发布支持声明。公司 0.1.0 已正式发行；正式环境已发布，完整业务与运行验收单独记录。
 
 ## 维护与反馈
 

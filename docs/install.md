@@ -1,11 +1,11 @@
 # 快代理 CLI 安装指南
 
-适用版本：`0.1.0`（发布准备中）。以下命令须在同版本 GitHub Release 与 npm 包公开后使用；稳定版使用 `latest`，推荐精确版本便于复现。
+适用版本：已公开的 `0.1.0`。GitHub Release 与 npm 包均已发行，latest 指向 0.1.0；以下固定精确版本便于复现。
 
 ## 环境
 
-- Node.js 22.14+，使用用户可写的 npm 全局目录；无需 Go/Python。
-- 原生构建目标为 macOS arm64/amd64、Linux arm64/amd64、Windows amd64。不承诺未经实测的最低系统兼容范围；当前 macOS 包未签名/公证，系统可能阻止运行。客户端人工平台验收及 Apple 签名不作为本次发行前置条件。
+- CLI 安装器需要 Node.js 22.14+；安装配套 Skill 建议 Node.js 22.20+。使用用户可写的 npm 全局目录，无需 Go/Python。
+- 原生构建目标为 macOS arm64/amd64、Linux arm64/amd64、Windows amd64。不承诺未经实测的最低系统兼容范围；当前 macOS 包未签名/公证，系统可能阻止运行。
 - 网络需要访问 npm registry、GitHub Release 附件及 Skill 源码。受控网络可使用 `HTTPS_PROXY`；下载仍校验包内 SHA256，不关闭 TLS。
 
 ## 推荐安装
