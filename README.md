@@ -1,20 +1,31 @@
 # 快代理 CLI
 
-通过快代理 Agent Gateway 查询账户、订单、产品、消息与工单，并执行已授权的购买、工单创建、订单密钥读取及代理便利操作。
+快代理（Kuaidaili）覆盖隧道代理 Pro（`tps_pro`）、隧道代理（`tps`）、私密代理（`dps`）、独享代理（`kps`）、海外动态代理（`fps`）与海外静态代理（`sfps`）6 类核心代理 IP 服务；本 CLI 通过快代理 Agent Gateway 查询账户、订单、产品、消息与工单，并执行已授权的购买、工单创建、订单密钥读取及代理便利操作。
 
-源码与问题反馈：https://github.com/kuaidaili/kdl-agent-cli
-
-源码许可证见 [LICENSE](./LICENSE)。
+- 官网 CLI 与 Agent 接入页：https://www.kuaidaili.com/extension?tab=cli
+- 机器可读文档索引：[`llms.txt`](https://www.kuaidaili.com/llms.txt) · 单文件全量接入规范：[`llms-full.txt`](https://www.kuaidaili.com/llms-full.txt)
+- 标准 Agent Skill：[`SKILL.md`](https://www.kuaidaili.com/.well-known/skills/kdl-agent/SKILL.md)
+- 源码与问题反馈：https://github.com/kuaidaili/kdl-agent-cli
+- 源码许可证见 [LICENSE](./LICENSE)。
 
 ## npm 安装
 
-CLI 安装器需要 Node.js 22.14+；一并安装配套 Skill 建议 Node.js 22.20+。使用用户可写的 npm 全局目录。本版为 `0.1.0`；以下命令使用同版本 GitHub Release 与 npm 包。发行结果见 [npm](https://www.npmjs.com/package/@kuaidaili/kdl-agent/v/0.1.0) 和 [GitHub Release](https://github.com/kuaidaili/kdl-agent-cli/releases/tag/v0.1.0)：
+推荐 Node.js 22.20+（一并安装 CLI 与配套 Skill；仅安装 CLI 最低 Node.js 22.14+），使用用户可写的 npm 全局目录。本版为 `0.1.1`；以下命令使用同版本 GitHub Release 与 npm 包。发行结果见 [npm](https://www.npmjs.com/package/@kuaidaili/kdl-agent/v/0.1.1) 和 [GitHub Release](https://github.com/kuaidaili/kdl-agent-cli/releases/tag/v0.1.1)：
 
 ```bash
-npx @kuaidaili/kdl-agent@0.1.0 install
+npx @kuaidaili/kdl-agent@0.1.1 install
 ```
 
-向导安装 CLI 与同版本 Skill，然后引导本机隐藏输入凭证并验证首次只读查询。Agent 自动安装使用 `install --yes --agent codex --no-login`，由用户在本地终端完成登录。仅安装 CLI 可执行 `npm install -g @kuaidaili/kdl-agent@0.1.0`。
+向导安装 CLI 与同版本 Skill，然后引导本机隐藏输入凭证并验证首次只读查询。在 Codex、Claude Code、Cursor 等 AI 编程助手中非交互安装 CLI 与配套 Skill（凭证输入留给用户本地终端）：
+
+```bash
+# Codex / Claude Code / Cursor 按需指定 --agent（可重复传入）
+npx @kuaidaili/kdl-agent@0.1.1 install --yes --agent codex --no-login
+npx @kuaidaili/kdl-agent@0.1.1 install --yes --agent claude-code --no-login
+npx @kuaidaili/kdl-agent@0.1.1 install --yes --agent cursor --no-login
+```
+
+仅安装 CLI 可执行 `npm install -g @kuaidaili/kdl-agent@0.1.1`。
 
 npm 包按平台下载 GitHub Release 原生二进制并验证内置 SHA256。稳定版发行使用 `latest`，文档固定精确版本以便复现；实际 registry 标签以远端回读为准。macOS 程序暂未签名/公证，不承诺未经实测的最低系统兼容范围。安装、升级、回退与卸载见[安装指南](./docs/install.md)，维护者见[发行操作](./docs/releasing.md)。
 
@@ -52,6 +63,7 @@ kdl-agent order list --format json
 | `--config`、`KDL_AGENT_CONFIG` | 普通配置路径，优先级为参数 > 环境变量 > 家目录默认；显式相对路径相对 CWD，不改变凭证文件位置 |
 | `KDL_AGENT_GATEWAY_URL` | 当前运行的网关基址，覆盖文件；使用 HTTPS，仅本机回环测试允许 HTTP |
 | `KDL_AGENT_TOKEN` | 当前运行的 Agent 凭证，覆盖本地对应网关的凭证，不自动保存 |
+| `KDL_AGENT_HOST` | 可选的宿主 Agent 标识（如 `codex`、`claude-code`、`cursor`），用于构造 `User-Agent` |
 | `--print-paths` | 显示配置与凭证位置、来源后退出，不发送业务请求 |
 | `--format json` | 供自动化处理的结果；错误和诊断输出到 stderr |
 | `--color auto\|always\|never` | 终端颜色，`NO_COLOR` 优先 |
@@ -80,12 +92,12 @@ kdl-agent order list --format json
 维护者安装 Python 3.10+ 后执行：
 
 ```bash
-python3 scripts/build.py --version 0.1.0-rc.1 --output dist/candidate
+python3 scripts/build.py --version 0.1.1-rc.1 --output dist/candidate
 ```
 
 输出 macOS arm64/amd64、Linux arm64/amd64、Windows amd64 的归档包及 `SHA256SUMS`，包含 `BUILD.json` 与第三方许可。输出目录必须不存在；版本与 commit 注入可执行文件。可用 `--local` 只构建当前目标进行开发验证。
 
-编译目标不等于已支持的最低系统版本。最低系统目标为 macOS 12、Ubuntu 22.04、Windows 11，逐个平台实测后才能发布支持声明。公司 0.1.0 已正式发行；正式环境已发布，完整业务与运行验收单独记录。
+编译目标不等于已支持的最低系统版本。最低系统目标为 macOS 12、Ubuntu 22.04、Windows 11，逐个平台实测后才能发布支持声明。公司 `0.1.1` 已随正式环境同步更新；完整业务与运行验收见 [release-0.1.1.md](./docs/release-0.1.1.md)。
 
 ## 维护与反馈
 

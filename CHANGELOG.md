@@ -1,5 +1,12 @@
 # 更新记录
 
+## 0.1.1 - 2026-12-17
+
+- Gateway HTTP 客户端默认携带 `User-Agent: kdl-agent/<version> (<os>/<arch>[; host=<agent>])`（支持可选 `KDL_AGENT_HOST`），配合 Agent Gateway `v0.1.31+` 准确标记官方 CLI 调用渠道。
+- 配套 Skill 新增数据面接入代码编写前读取官网单文件全量接入规范 `https://www.kuaidaili.com/llms-full.txt` 的指引。
+- 补齐 npm 包元数据（`homepage`、`bugs`、`keywords`）与 README 6 类代理产品说明、机器可读入口链接，并统一 Node.js 推荐版本说明。
+- 稳定版 macOS 产物仍未签名/公证；保留五平台自动构建烟测、HTTPS/SHA256 校验与公司 npm Trusted Publishing（OIDC/provenance）校验。
+
 ## 文档维护 · 2026-09-16
 
 - [docs] 同步正式环境已发布与公司 CLI 0.1.0 发行事实，修正安装准备状态和 Node.js/Skill 环境要求；历史 tag、附件与同版本验收记录不变。 (By: 张阔)

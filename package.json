@@ -1,6 +1,6 @@
 {
   "name": "@kuaidaili/kdl-agent",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "快代理 CLI：账户与订单查询、授权操作及代理便利命令",
   "license": "MIT",
   "engines": {
@@ -44,8 +44,27 @@
   },
   "kdl": {
     "command": "kdl-agent",
-    "legacyPackages": ["@zerozhang-giza/kdl-agent"],
+    "legacyPackages": [
+      "@zerozhang-giza/kdl-agent"
+    ],
     "skill": "kdl-agent",
     "skillsPackage": "skills@1.5.25"
-  }
+  },
+  "homepage": "https://www.kuaidaili.com/extension?tab=cli",
+  "bugs": {
+    "url": "https://github.com/kuaidaili/kdl-agent-cli/issues"
+  },
+  "keywords": [
+    "kuaidaili",
+    "proxy",
+    "proxy-ip",
+    "http-proxy",
+    "socks5",
+    "ai-agent",
+    "agent-skills",
+    "cli",
+    "claude-code",
+    "cursor",
+    "codex"
+  ]
 }

@@ -5,11 +5,11 @@ description: 在用户需要查询快代理账户、余额、代理订单、接�
 
 # 快代理 CLI
 
-本 Skill 使用客户侧 `kdl-agent` 操作快代理已有服务。适用版本为 0.1.0；可用产物与验收状态以同版本 Release 说明为准。macOS 产物暂未签名/公证，不承诺未经实测的最低系统兼容范围。
+本 Skill 使用客户侧 `kdl-agent` 操作快代理已有服务。适用版本为 0.1.1；可用产物与验收状态以同版本 Release 说明为准。macOS 产物暂未签名/公证，不承诺未经实测的最低系统兼容范围。
 
 ## 使用前
 
-1. 检查 `kdl-agent --version`、任务相关命令的 `--help`，核对官方安装来源提供的适用版本。CLI 不存在时读取 `https://github.com/kuaidaili/kdl-agent-cli/blob/v0.1.0/docs/install.md` 的同版本说明，使用其中已发布的 npm 包及固定版本；资源不可用或平台不支持时报告缺项，不猜测命令。
+1. 检查 `kdl-agent --version`、任务相关命令的 `--help`，核对官方安装来源提供的适用版本。CLI 不存在时读取 `https://github.com/kuaidaili/kdl-agent-cli/blob/v0.1.1/docs/install.md` 的同版本说明，使用其中已发布的 npm 包及固定版本；资源不可用或平台不支持时报告缺项，不猜测命令。
 2. 使用 `kdl-agent auth status` 查看非敏感状态，再根据用户任务发起一次只读查询。状态仅显示“已配置”时不能报告远端验证通过。
 3. 需要登录时让用户在本地终端执行隐藏输入的 `auth login`。若该版本要求 `--token` 或把凭证写入项目目录，停止旧流程，使用与官方指南匹配的版本；不通过读取旧配置恢复凭证。
 4. 日常调用使用 `--format json`。一次查询的完成依据是命令退出码及实际数据，不以命令已启动或文件已创建代替。
@@ -88,6 +88,7 @@ description: 在用户需要查询快代理账户、余额、代理订单、接�
 
 ## 代理连接
 
+- 编写快代理数据面采集、隧道连接或提取接入代码前，优先用 `curl -fsSL https://www.kuaidaili.com/llms-full.txt` 原样读取单文件全量接入规范（含六大产品连接参数语法、Keep-Alive 复用边界、令牌本地缓存与双层错误码表）。
 - 用户要实际使用代理时，提取地址后继续检查认证方式。Agent 凭证用于 Gateway，订单 SecretId/SecretKey 用于订单 API，代理连接使用 Basic 认证或白名单。
 - 用 `proxy auth --order ORDER_ID --format json` 获取 type/credentials，仅在本地内存中交给客户端；旧版缺少命令时按安装指南升级。
 - Basic 值是敏感凭据，不能打印到对话或日志。HTTP 客户端使用代理认证配置；curl 使用 `--proxy-header`，HTTPS 时只用于 CONNECT，不能用普通请求头发给目标站。

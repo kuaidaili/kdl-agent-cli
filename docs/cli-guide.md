@@ -250,14 +250,14 @@ kdl-agent --version
 升级或回退时，将下方版本号替换为[版本记录](https://github.com/kuaidaili/kdl-agent-cli/releases)中的目标版本，同步安装 CLI 和 Skill（示例目标为 Codex）：
 
 ```bash
-npx --yes @kuaidaili/kdl-agent@0.1.0 install --yes --agent codex --no-login
+npx --yes @kuaidaili/kdl-agent@0.1.1 install --yes --agent codex --no-login
 ```
 
 升级保留登录配置；Skill 安装失败时重试同一命令。完成后核对版本、刷新 Agent 会话，再执行一次账户查询。发布新版不会静默替换本机安装。
 
-若安装时提示同名命令冲突，按[旧包迁移与恢复步骤](https://github.com/kuaidaili/kdl-agent-cli/blob/v0.1.0/docs/install.md#从个人包迁移)处理，并同步安装配套 Skill。
+若安装时提示同名命令冲突，按[旧包迁移与恢复步骤](https://github.com/kuaidaili/kdl-agent-cli/blob/v0.1.1/docs/install.md#从个人包迁移)处理，并同步安装配套 Skill。
 
-CLI 0.1.0 支持 `kdl-agent update check`。配套 Skill 在任务开始时检查新版，提示并经你确认后同步升级；检查不可用不阻断业务。
+CLI 0.1.0+ 支持 `kdl-agent update check`。配套 Skill 在任务开始时检查新版，提示并经你确认后同步升级；检查不可用不阻断业务。
 
 卸载：
 

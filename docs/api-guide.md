@@ -117,9 +117,9 @@ curl --fail-with-body 'https://agent-gateway.kdlapi.com/v1/account/funds' \
 | `POST /v1/tickets` | 创建真实工单 | `support.ticket.create` | 必填 |
 | `POST /v1/orders/{order_id}/secret` | 获取订单密钥 | `order.secret.read` | 不使用 |
 
-“无”仅表示无需额外敏感 grant，不表示匿名可调用。下载[Agent Gateway API 的 OpenAPI 规范文件](https://github.com/kuaidaili/kdl-agent-cli/releases/download/v0.1.0/openapi.yaml)。这里的 OpenAPI 指接口描述标准，文件描述的是本文的 Gateway API，不是原有订单 OpenAPI 产品的完整接口列表。通过[版本记录](https://github.com/kuaidaili/kdl-agent-cli/releases/tag/v0.1.0)获取配套版本及兼容要求。
+“无”仅表示无需额外敏感 grant，不表示匿名可调用。下载[Agent Gateway API 的 OpenAPI 规范文件](https://github.com/kuaidaili/kdl-agent-cli/releases/download/v0.1.1/openapi.yaml)。这里的 OpenAPI 指接口描述标准，文件描述的是本文的 Gateway API，不是原有订单 OpenAPI 产品的完整接口列表。通过[版本记录](https://github.com/kuaidaili/kdl-agent-cli/releases/tag/v0.1.1)获取配套版本及兼容要求。
 
-本指南的稳定原文地址为 `https://www.kuaidaili.com/kdl-agent/docs/api-guide.md`，同版本快照见 GitHub 对应 tag 下的 `docs/api-guide.md`，例如 [0.1.0 快照](https://github.com/kuaidaili/kdl-agent-cli/blob/v0.1.0/docs/api-guide.md)。所有指南提供 Markdown 原文，稳定原文跟随推荐版本；接入旧版本时使用其配套快照和 OpenAPI。webhp 文档地址不是 Gateway API 基址。
+本指南的稳定原文地址为 `https://www.kuaidaili.com/kdl-agent/docs/api-guide.md`，同版本快照见 GitHub 对应 tag 下的 `docs/api-guide.md`，例如 [0.1.1 快照](https://github.com/kuaidaili/kdl-agent-cli/blob/v0.1.1/docs/api-guide.md)。所有指南提供 Markdown 原文，稳定原文跟随推荐版本；接入旧版本时使用其配套快照和 OpenAPI。webhp 文档地址不是 Gateway API 基址。
 
 ## 账户与站内信
 

@@ -14,9 +14,15 @@ import (
 )
 
 func TestGetSuccess(t *testing.T) {
+	client.SetBuildVersion("0.1.1")
+	t.Setenv("KDL_AGENT_HOST", "claude-code")
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Header.Get("Authorization") != "Bearer test-token" {
 			t.Fatalf("auth header: %q", r.Header.Get("Authorization"))
+		}
+		ua := r.Header.Get("User-Agent")
+		if !strings.HasPrefix(ua, "kdl-agent/0.1.1 (") || !strings.Contains(ua, "host=claude-code") {
+			t.Fatalf("unexpected User-Agent: %q", ua)
 		}
 		_ = json.NewEncoder(w).Encode(map[string]any{
 			"success":    true,

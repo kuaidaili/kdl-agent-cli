@@ -9,6 +9,8 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"os"
+	"runtime"
 	"strconv"
 	"strings"
 	"time"
@@ -63,10 +65,44 @@ func (e *APIError) ValidationErrors() []string {
 	return details.ValidationErrors
 }
 
+var buildVersion = "0.1.0-dev"
+
+// SetBuildVersion 由 cmd 包注入发行版本号，供 User-Agent 标识客户端版本。
+func SetBuildVersion(v string) {
+	trimmed := strings.TrimSpace(v)
+	if trimmed != "" {
+		buildVersion = trimmed
+	}
+}
+
+func sanitizeHostToken(raw string) string {
+	var b strings.Builder
+	for _, r := range strings.ToLower(strings.TrimSpace(raw)) {
+		if (r >= 'a' && r <= 'z') || (r >= '0' && r <= '9') || r == '-' || r == '_' || r == '.' {
+			b.WriteRune(r)
+		}
+	}
+	out := b.String()
+	if len(out) > 32 {
+		out = out[:32]
+	}
+	return out
+}
+
+// DefaultUserAgent 构造标准 User-Agent: kdl-agent/<version> (<os>/<arch>[; host=<agent>])。
+func DefaultUserAgent() string {
+	host := sanitizeHostToken(os.Getenv("KDL_AGENT_HOST"))
+	if host != "" {
+		return fmt.Sprintf("kdl-agent/%s (%s/%s; host=%s)", buildVersion, runtime.GOOS, runtime.GOARCH, host)
+	}
+	return fmt.Sprintf("kdl-agent/%s (%s/%s)", buildVersion, runtime.GOOS, runtime.GOARCH)
+}
+
 // Client Gateway HTTP 客户端。
 type Client struct {
 	baseURL    string
 	token      string
+	userAgent  string
 	httpClient *http.Client
 }
 
@@ -77,8 +113,9 @@ func New(cfg config.Resolved) (*Client, error) {
 		return nil, err
 	}
 	return &Client{
-		baseURL: base,
-		token:   strings.TrimSpace(cfg.Token),
+		baseURL:   base,
+		token:     strings.TrimSpace(cfg.Token),
+		userAgent: DefaultUserAgent(),
 		httpClient: &http.Client{
 			Timeout: 60 * time.Second,
 			CheckRedirect: func(req *http.Request, via []*http.Request) error {
@@ -140,6 +177,9 @@ func (c *Client) do(
 	}
 	req.Header.Set("Authorization", "Bearer "+c.token)
 	req.Header.Set("Accept", "application/json")
+	if c.userAgent != "" {
+		req.Header.Set("User-Agent", c.userAgent)
+	}
 	if body != nil {
 		req.Header.Set("Content-Type", "application/json")
 	}

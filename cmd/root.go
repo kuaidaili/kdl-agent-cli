@@ -56,6 +56,7 @@ func (e *exitError) Error() string {
 
 // NewRootCmd 构造根命令。
 func NewRootCmd() *cobra.Command {
+	client.SetBuildVersion(Version)
 	root := &cobra.Command{
 		Use:           "kdl-agent",
 		Short:         "快代理 Agent Gateway 官方 CLI",
